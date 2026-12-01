@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Roblox Proximity Voice</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="voice-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </div>
+        <div>
+          <strong>صوت قريب</strong>
+          <small id="accountName">لم يتم الربط بعد</small>
+        </div>
+      </div>
+    </header>
+
+    <section class="connection-card">
+      <div>
+        <p class="eyebrow">ربط الموقع باللعبة</p>
+        <h1>أدخل رمز الربط الظاهر داخل Roblox</h1>
+      </div>
+      <div class="code-row">
+        <input id="linkCode" maxlength="8" autocomplete="off" inputmode="text" aria-label="رمز الربط" placeholder="XXXXXXXX">
+        <button id="linkButton" class="primary-button" type="button">ربط الموقع</button>
+      </div>
+      <p id="linkStatus" class="status" role="status"></p>
+    </section>
+
+    <section class="voice-card">
+      <div class="voice-status">
+        <div id="micIcon" class="mic-icon off" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21H8v2h8v-2h-3v-3.08A7 7 0 0 0 19 11h-2Z"/></svg>
+        </div>
+        <div>
+          <p id="micTitle">الميكروفون مغلق</p>
+          <small id="micDetail">اضغط الزر لتفعيل الصوت</small>
+        </div>
+      </div>
+
+      <button id="micButton" class="mic-button" type="button" disabled>
+        <span id="micButtonText">فتح الميكروفون</span>
+      </button>
+
+      <div class="nearby">
+        <div class="nearby-title">
+          <span>الأشخاص القريبون</span>
+          <span id="nearbyCount" class="count">0</span>
+        </div>
+        <div id="nearbyList" class="nearby-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

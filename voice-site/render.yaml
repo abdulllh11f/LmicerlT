@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: roblox-proximity-voice
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: ROBLOX_OAUTH_CLIENT_ID
+        sync: false
+      - key: ROBLOX_OAUTH_CLIENT_SECRET
+        sync: false
+      - key: ROBLOX_OAUTH_REDIRECT_URI
+        sync: false
+      - key: ROBLOX_BRIDGE_SECRET
+        generateValue: true
+      - key: SESSION_SECRET
+        generateValue: true

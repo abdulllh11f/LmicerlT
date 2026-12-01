@@ -1,0 +1,155 @@
+:root {
+  color-scheme: dark;
+  --bg: #090909;
+  --panel: #151515;
+  --panel-2: #202020;
+  --text: #ffffff;
+  --muted: #aaa;
+  --line: #343434;
+  --focus: #e5e5e5;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 50% -20%, #292929 0, transparent 38%),
+    var(--bg);
+  color: var(--text);
+  font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+}
+
+.voice-shell {
+  width: min(980px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 32px 0;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand strong, .brand small { display: block; }
+.brand small { color: var(--muted); margin-top: 3px; }
+.brand-mark {
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  background: #111;
+}
+.brand-mark span { width: 3px; background: white; border-radius: 5px; }
+.brand-mark span:nth-child(1) { height: 13px; }
+.brand-mark span:nth-child(2) { height: 22px; }
+.brand-mark span:nth-child(3) { height: 16px; }
+
+.login-button, .primary-button, .mic-button {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  cursor: pointer;
+  font: 700 15px "Segoe UI", sans-serif;
+}
+
+.login-button {
+  color: white;
+  background: #171717;
+  padding: 12px 16px;
+}
+
+.connection-card, .voice-card {
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: rgba(21, 21, 21, .94);
+  box-shadow: 0 18px 60px rgba(0, 0, 0, .28);
+}
+
+.connection-card { padding: 24px; margin-bottom: 18px; }
+.eyebrow { color: #bdbdbd; margin: 0 0 6px; }
+.connection-card h1 { font-size: clamp(20px, 4vw, 30px); margin: 0 0 18px; }
+.code-row { display: grid; grid-template-columns: 1fr auto; gap: 10px; }
+.code-row input {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #0d0d0d;
+  color: white;
+  padding: 14px;
+  font: 700 19px "Segoe UI", monospace;
+  text-align: center;
+  letter-spacing: 5px;
+  direction: ltr;
+}
+.primary-button { background: white; color: #0b0b0b; padding: 0 20px; }
+.status { min-height: 22px; color: #bdbdbd; margin: 12px 0 0; }
+
+.voice-card {
+  min-height: 360px;
+  display: grid;
+  grid-template-columns: 1fr 210px;
+  grid-template-rows: auto 1fr;
+  padding: 24px;
+  gap: 20px;
+}
+
+.voice-status { display: flex; align-items: center; gap: 14px; }
+.voice-status p { margin: 0 0 5px; font-weight: 700; }
+.voice-status small { color: var(--muted); }
+.mic-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #0c0c0c;
+  border: 1px solid var(--line);
+}
+.mic-icon svg { width: 25px; fill: #777; }
+.mic-icon.on { border-color: #fff; background: #fff; }
+.mic-icon.on svg { fill: #111; }
+
+.mic-button {
+  width: 100%;
+  height: 56px;
+  align-self: start;
+  background: #efefef;
+  color: #111;
+}
+.mic-button:disabled { opacity: .42; cursor: not-allowed; }
+.mic-button.off { background: #171717; color: #fff; }
+
+.nearby { grid-column: 1 / -1; border-top: 1px solid var(--line); padding-top: 18px; }
+.nearby-title { display: flex; justify-content: space-between; font-weight: 700; margin-bottom: 12px; }
+.count { min-width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; background: #292929; }
+.nearby-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 10px; }
+.person {
+  height: 68px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #101010;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+}
+.person-dot { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: #2a2a2a; font-weight: 800; }
+.person strong, .person small { display: block; }
+.person small { color: var(--muted); margin-top: 4px; }
+
+@media (max-width: 680px) {
+  .topbar { align-items: flex-start; }
+  .login-button { max-width: 135px; }
+  .code-row { grid-template-columns: 1fr; }
+  .primary-button { height: 48px; }
+  .voice-card { grid-template-columns: 1fr; }
+  .mic-button { max-width: 240px; }
+}
